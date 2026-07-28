@@ -209,10 +209,18 @@ that satisfies the actual requirement — *most popular* — on the service you 
 2. ✅ **Code done** — `devtoken.py` (ES256 minting + caching), `catalog.py` (search, top-songs),
    `verify_setup.py` (live smoke test), 42 tests passing. Awaiting a MusicKit `.p8` to run
    against the live API; see README §Setup.
-3. `top-songs` resolution for all 51 acts; review the match-quality report and pin the ambiguous
-   ones. *(next)*
-4. MusicKit JS auth page + local token capture.
+3. ✅ **Code done** — `matching.py` (scoring + ambiguity detection), `resolve.py` (orchestration,
+   round-robin song selection, ISRC dedupe, review report). 84 tests passing; dry-run over the
+   full 51-act roster with a stubbed catalog produces 250 songs, 0 duplicates, and a 7-act review
+   queue. Awaiting a `.p8` to run live.
+4. MusicKit JS auth page + local token capture. *(next, once step 2/3 verify live)*
 5. Playlist creation; run end-to-end with N=5.
+
+**Selection semantics settled in step 3:** *N is per act, not per resolved artist.* A duo billing
+like *John Scofield & Dave Holland* round-robins across both members to N total, so it doesn't get
+twice the playlist real estate of a solo act. Dedupe is global and keyed on ISRC — which matters
+concretely here, since Chief Adjuah plays Friday under his own name and again Saturday inside the
+*"Sonny Miles on a Trane"* tribute set.
 
 **§7 resolved:** Apple Developer Program enrolled — building on Apple Music as designed, as a
 local Python CLI (explicitly *not* an iOS app).
