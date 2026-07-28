@@ -1,0 +1,322 @@
+# Newport Jazz Festival 2026 — curated artist roster.
+#
+# THIS FILE IS THE SOURCE OF TRUTH, not the website.
+#
+# Artist names on newportjazz.org/lineup are baked into JPEG images with empty
+# alt text — they exist nowhere as machine-readable text on the page. The `name`
+# values below were transcribed from the official by-days poster
+# (NJF2026-BYDAYS-1080x1350-2.jpg). The `slug` and `url` values are scraped and
+# are what `scrape.py` diffs against to detect lineup changes.
+#
+# Fields
+#   slug      Image filename stem on the lineup page. Stable primary key.
+#   name      Billed name, verbatim from the poster.
+#   day       friday | saturday | sunday
+#   url       Outbound artist link on the lineup page (null if the act has none).
+#   resolve   Artist name(s) to search for in the Apple Music catalog. Defaults
+#             to [name] but is overridden for acts billed as a project, tribute,
+#             quartet, or "feat." pairing, where the billed name is not a
+#             catalog entity.
+#   fallback  Optional. Tried only if every `resolve` name fails to match.
+#   apple_id  Optional. Pin to an exact Apple Music artist ID to bypass search.
+#             Use for ambiguous one-word names (Gena, Celeste, SML, Concurrence).
+
+festival:
+  name: Newport Jazz Festival
+  year: 2026
+  days:
+    friday: 2026-07-31
+    saturday: 2026-08-01
+    sunday: 2026-08-02
+
+artists:
+  # ---------------------------------------------------------------- Friday ---
+  - slug: vulfpeck
+    name: Vulfpeck
+    day: friday
+    url: https://www.vulfpeck.com
+
+  - slug: glasper
+    name: Robert Glasper feat. Bilal & Ari Lennox
+    day: friday
+    url: https://robertglasper.com/
+    resolve: [Robert Glasper]
+
+  - slug: leonthomas
+    name: Leon Thomas
+    day: friday
+    url: https://www.leonthomas.com
+
+  - slug: littlesimz
+    name: Little Simz
+    day: friday
+    url: https://littlesimz.com/
+
+  - slug: yebba
+    name: Yebba
+    day: friday
+    url: https://www.yebbasmith.com/
+
+  - slug: anginedepoitrine
+    name: Angine de Poitrine
+    day: friday
+    url: https://anginedepoitrine.com
+
+  - slug: anoushkashankar
+    name: Anoushka Shankar
+    day: friday
+    url: https://www.anoushkashankar.com
+
+  - slug: charleslloyd
+    name: Charles Lloyd Sky Quartet feat. Jason Moran, Larry Grenadier & Kweku Sumbry
+    day: friday
+    url: https://charleslloyd.com
+    resolve: [Charles Lloyd]
+
+  - slug: chiefadjuah
+    name: Chief Adjuah
+    day: friday
+    url: https://www.chiefadjuah.com
+    # Formerly recorded as Christian Scott aTunde Adjuah; most of the back
+    # catalog sits under that name.
+    fallback: [Christian Scott aTunde Adjuah]
+
+  - slug: lalah
+    name: Lalah Hathaway
+    day: friday
+    url: https://lalahhathaway.com/
+
+  - slug: bernardpurdie
+    name: Bernard Purdie & Friends
+    day: friday
+    url: https://www.bernardpurdiedrums.com/
+    resolve: [Bernard Purdie]
+
+  - slug: MohiniDey
+    name: Mohini Dey
+    day: friday
+    url: https://mohinideybass.in
+
+  - slug: braxtoncook
+    name: Braxton Cook
+    day: friday
+    url: https://www.braxtoncook.com
+
+  - slug: fullersound
+    name: Tia Fuller feat. Shamie Fuller Royston - "Fuller Sound"
+    day: friday
+    url: https://tiafuller.com/
+    resolve: [Tia Fuller]
+
+  - slug: gena
+    name: Gena
+    day: friday
+    url: https://genagenagena.com
+    # Single-word name — search will be ambiguous. Pin apple_id after review.
+    apple_id: null
+
+  - slug: chicagoundergroundduo
+    name: Chicago Underground Duo
+    day: friday
+    url: https://www.youtube.com/watch?v=mGmLVGsxA8o
+
+  - slug: Concurrence
+    name: Concurrence
+    day: friday
+    url: https://concurrencemusic.com
+    apple_id: null
+
+  # -------------------------------------------------------------- Saturday ---
+  - slug: sonnymilestrane
+    name: '"Sonny Miles on a Trane" feat. Kamasi Washington & Chief Adjuah'
+    day: saturday
+    url: https://www.kamasiwashington.com/
+    # Tribute set — not a catalog entity. Resolve to both billed leaders.
+    resolve: [Kamasi Washington, Chief Adjuah]
+
+  - slug: batiste
+    name: Jonathan Batiste Trios
+    day: saturday
+    url: https://www.jonbatiste.com
+    resolve: [Jon Batiste]
+
+  - slug: garyclarkjr
+    name: Gary Clark Jr.
+    day: saturday
+    url: https://www.garyclarkjr.com/
+
+  - slug: corywong
+    name: Cory Wong with Joshua Redman
+    day: saturday
+    url: https://www.corywongmusic.com/
+    resolve: [Cory Wong]
+
+  - slug: snarkypuppy
+    name: Snarky Puppy
+    day: saturday
+    url: https://snarkypuppy.com/
+
+  - slug: atomichabitz
+    name: Atomic Habitz feat. Marcus King, Chris Dave & MonoNeon
+    day: saturday
+    url: null
+    resolve: [Atomic Habitz]
+    fallback: [Marcus King, MonoNeon]
+
+  - slug: natesmith
+    name: Nate Smith
+    day: saturday
+    url: http://www.natesmithdrums.com
+    # NB: a country artist of the same name is far more popular in the catalog.
+    # Verify the match points at the drummer before trusting top-songs.
+    apple_id: null
+
+  - slug: scofieldholland
+    name: John Scofield & Dave Holland
+    day: saturday
+    url: null
+    resolve: [John Scofield, Dave Holland]
+
+  - slug: butcherbrown
+    name: Butcher Brown
+    day: saturday
+    url: https://butcherbrown.com
+
+  - slug: gottsstreetpark
+    name: Gotts Street Park
+    day: saturday
+    url: https://gottsstreetpark.bandcamp.com/album/diego
+
+  - slug: terrilyne
+    name: Terri Lyne Carrington + Social Science
+    day: saturday
+    url: https://www.terrilynecarrington.com/home
+    resolve: [Terri Lyne Carrington]
+
+  - slug: billyhart
+    name: Billy Hart Quartet
+    day: saturday
+    url: https://www.billyhartmusic.com
+    resolve: [Billy Hart]
+
+  - slug: MeiSemones
+    name: Mei Semones
+    day: saturday
+    url: https://www.meisemones.com
+
+  - slug: lindamayhanoh
+    name: Linda May Han Oh Trio with Ambrose Akinmusire & Tyshawn Sorey
+    day: saturday
+    url: https://www.lindamayhanoh.com
+    resolve: [Linda May Han Oh]
+
+  - slug: maya
+    name: Maya Delilah
+    day: saturday
+    url: https://www.mayadelilah.com/
+
+  - slug: olivejones
+    name: Olive Jones
+    day: saturday
+    url: https://olivejonesmusic.com/
+    apple_id: null
+
+  - slug: brandonwoody
+    name: Brandon Woody's Upendo
+    day: saturday
+    url: https://www.brandonwoody.com
+    resolve: [Brandon Woody]
+
+  # ---------------------------------------------------------------- Sunday ---
+  - slug: herbie
+    name: Herbie Hancock
+    day: sunday
+    url: https://www.herbiehancock.com
+
+  - slug: thundercat
+    name: Thundercat
+    day: sunday
+    url: https://theamazingthundercat.com
+
+  - slug: lakestreetdive
+    name: Lake Street Dive
+    day: sunday
+    url: https://www.lakestreetdive.com
+
+  - slug: sienna
+    name: Sienna Spiro
+    day: sunday
+    url: https://www.officialsiennaspiro.com
+
+  - slug: flea
+    name: Flea and the Honora Band
+    day: sunday
+    url: https://www.flea333.com
+    resolve: [Flea]
+
+  - slug: arloparks
+    name: Arlo Parks
+    day: sunday
+    url: https://www.arloparksofficial.com/homepage/
+
+  - slug: celeste
+    name: Celeste
+    day: sunday
+    url: https://www.celesteofficial.com
+    apple_id: null
+
+  - slug: badplus
+    name: The Bad Plus Farewell Tour
+    day: sunday
+    url: https://www.thebadplus.com
+    resolve: [The Bad Plus]
+
+  - slug: thedip
+    name: The Dip
+    day: sunday
+    url: https://thedipmusic.com
+
+  - slug: charlieella
+    name: Charlie Hunter & Ella Feingold
+    day: sunday
+    url: https://www.charliehunter.com/ella-charlie
+    resolve: [Charlie Hunter, Ella Feingold]
+
+  - slug: danaandalden
+    name: Dana and Alden
+    day: sunday
+    url: https://dana-alden.com
+
+  - slug: SML
+    name: SML
+    day: sunday
+    url: https://www.sml.band
+    apple_id: null
+
+  - slug: MarquisHill
+    name: Marquis Hill
+    day: sunday
+    url: https://www.marquishill.com
+
+  - slug: NduduzoMakhathini
+    name: Nduduzo Makhathini
+    day: sunday
+    url: https://www.nduduzomakhathini.com
+
+  - slug: SullivanFortnerTrio
+    name: Sullivan Fortner Trio
+    day: sunday
+    url: https://www.sullivanfortnermusic.com
+    resolve: [Sullivan Fortner]
+
+  - slug: MichaelMayo
+    name: Michael Mayo
+    day: sunday
+    url: https://www.michaelmayomusic.com
+
+  - slug: FonvillexFribush
+    name: Fonville x Fribush
+    day: sunday
+    url: https://samfribush.com/fonvillexfribush-1
+    resolve: [Fonville x Fribush]
+    fallback: [Sam Fribush]

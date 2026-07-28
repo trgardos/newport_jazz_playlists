@@ -1,0 +1,18 @@
+[project]
+name = "newport-jazz-playlists"
+version = "0.1.0"
+description = "Build a top-N playlist from the Newport Jazz Festival lineup"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "pyjwt[crypto]>=2.8",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

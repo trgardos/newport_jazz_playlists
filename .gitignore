@@ -1,0 +1,8 @@
+.cache/
+.venv/
+__pycache__/
+*.pyc
+
+# Apple Music credentials — never commit
+.env
+*.p8
